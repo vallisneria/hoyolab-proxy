@@ -22,21 +22,42 @@ const Index = () => {
       </head>
       <body class="bg-gray-50 min-h-screen flex items-center justify-center p-6">
         <div class="bg-white rounded-lg shadow max-w-2xl w-full p-8">
-          <div class="text-center mb-8">
-            <div class="text-5xl mb-2">📺</div>
-            <h1 class="text-3xl font-bold text-gray-900 mb-1">Hoyolab Proxy</h1>
-            <p class="text-gray-600">RSS feeds for Hoyoverse games news</p>
+          <div class="text-center pb-8">
+            <h1 class="text-3xl font-bold text-gray-900 pb-1">Hoyolab Proxy</h1>
+            <p class="text-gray-600">RSS feeds for Hoyoverse game news</p>
           </div>
 
-          <div class="mb-8">
-            <h2 class="text-xl font-semibold text-gray-900 mb-4">
+          <div class="pb-8">
+            <h2 class="text-xl font-semibold text-gray-900 pb-4">
               Available Feeds
             </h2>
-            <ul class="space-y-3">
-              {FeedList("🌟", "Genshin Impact", "genshin")}
-              {FeedList("🚂", "Honkai: Star Rail", "hsr")}
-              {FeedList("⚡", "Zenless Zone Zero", "zzz")}
+            <ul class="flex flex-col gap-3">
+              {FeedList("Honkai Impact 3rd", "honkai-impact-3rd")}
+              {FeedList("Genshin Impact", "genshin-impact")}
+              {FeedList("Honkai: Star Rail", "honkai-star-rail")}
+              {FeedList("Zenless Zone Zero", "zenless-zone-zero")}
+              {FeedList("Tears of Themis", "tears-of-themis")}
+              {FeedList("Honkai: Nexus Anima", "honkai-nexus-anima")}
+              {FeedList("Petit Planet", "petit-planet")}
             </ul>
+          </div>
+
+          <div>
+            <div class="flex gap-4">
+              <a
+                class="text-blue-600 hover:underline text-sm"
+                href="https://gitlab.com/vallisneria/hoyolab-proxy"
+              >
+                Source Code
+              </a>
+
+              <a
+                class="text-blue-600 hover:underline text-sm"
+                href="https://gitlab.com/vallisneria/hoyolab-proxy/-/blob/main/THIRD-PARTY-LICENSES.md"
+              >
+                Open Source License
+              </a>
+            </div>
           </div>
         </div>
       </body>
@@ -45,24 +66,23 @@ const Index = () => {
 };
 
 const FeedList = (
-  emoji: string,
   name: string,
   shortName: string,
 ) => (
   <li class="border rounded p-4 flex items-center justify-between">
     <span class="font-medium text-gray-900">
-      {emoji} {name}
+      {name}
     </span>
     <div class="flex gap-4">
       <a
-        href={`/${shortName}/info.rss`}
+        href={`/${shortName}/info/rss`}
         class="text-blue-600 hover:underline text-sm"
       >
         Info
       </a>
 
       <a
-        href={`/${shortName}/notices.rss`}
+        href={`/${shortName}/notices/rss`}
         class="text-blue-600 hover:underline text-sm"
       >
         Notices

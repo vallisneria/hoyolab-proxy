@@ -1,15 +1,10 @@
 import { Hono } from "hono";
 
 import indexRouter from "./index.tsx";
-import hsrRouter from "./hsr.ts";
-import zzzRouter from "./zzz.ts";
-import genshinRouter from "./genshin.ts";
+import feedRouter from "./feed.ts";
 
 const router = new Hono();
 
 router.route("/", indexRouter);
-router.route("/hsr", hsrRouter);
-router.route("/zzz", zzzRouter);
-router.route("/genshin", genshinRouter);
-
+router.route("/", feedRouter);
 export default router;
