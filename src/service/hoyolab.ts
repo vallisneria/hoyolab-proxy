@@ -1,5 +1,6 @@
-import { HoyolabNews } from "../scheme/hoyolab_news.ts";
+import { type HoyolabNews, newsSchema } from "../scheme/hoyolab_news.ts";
 import { HoyoverseGame } from "../scheme/hoyoverse_game.ts";
+import { z } from "@zod/zod";
 
 const USER_AGENT =
   "Mozilla/5.0 (compatible; Hoyolab-Proxy; +https://gitlab.com/vallisneria/hoyolab-proxy)";
@@ -24,9 +25,14 @@ export abstract class HoyolabService {
       "User-Agent": USER_AGENT,
     };
 
-    const response = await fetch(url, { headers });
-    const responseJson = await response.json();
-    return responseJson["data"]["list"];
+    try {
+      const response = await fetch(url, { headers });
+      const responseJson = await response.json();
+      return z.array(newsSchema).parse(responseJson["data"]["list"]);
+    } catch (error) {
+      console.error(error);
+      return [];
+    }
   }
 
   getInfo(

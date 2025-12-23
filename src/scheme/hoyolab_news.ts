@@ -1,5 +1,8 @@
 import { HoyoverseGame } from "./hoyoverse_game.ts";
+import { z } from "@zod/zod";
+import { ACCEPT_LANGUAGES } from "./accept_language.ts";
 
+/*
 export interface HoyolabNews {
   post: {
     game_id: HoyoverseGame;
@@ -24,3 +27,47 @@ export interface HoyolabNews {
     avatar_url: string;
   };
 }
+*/
+
+const postSchema = z.object({
+  game_id: z.enum(HoyoverseGame),
+  post_id: z.string(),
+  subject: z.string(),
+  content: z.string(),
+  created_at: z.number(),
+  lang: z.enum(ACCEPT_LANGUAGES),
+});
+
+const coverSchema = z.object({
+  url: z.url(),
+  spoiler: z.boolean(),
+  size: z.string(),
+  format: z.string(),
+});
+
+const videoSchema = z.object({
+  url: z.string(),
+  is_vertical: z.boolean(),
+});
+
+const topicSchema = z.object({
+  id: z.number(),
+  name: z.string(),
+});
+
+const userSchema = z.object({
+  uid: z.string(),
+  nickname: z.string(),
+  introduce: z.string(),
+  avatar_url: z.string(),
+});
+
+export const newsSchema = z.object({
+  post: postSchema,
+  cover_list: z.array(coverSchema).optional().nullable(),
+  video: videoSchema.optional().nullable(),
+  topics: z.array(topicSchema),
+  user: userSchema,
+});
+
+export type HoyolabNews = z.output<typeof newsSchema>;
