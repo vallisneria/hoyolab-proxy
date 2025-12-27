@@ -1,6 +1,7 @@
 import { Hono } from "hono";
 import { languageDetector } from "hono/language";
 import { logger } from "hono/logger";
+import { cache } from "hono/cache";
 import { ACCEPT_LANGUAGES } from "./scheme/mod.ts";
 import router from "./router/mod.ts";
 import { z } from "@zod/zod";
@@ -20,6 +21,15 @@ app.use(languageDetector({
   supportedLanguages: [...ACCEPT_LANGUAGES],
   fallbackLanguage: "en-us",
 }));
+
+app.get(
+  "/:game/:type/:ext",
+  cache({
+    cacheName: "feed-cache",
+    cacheControl: "public, max-age=600, stale-while-revalidate=3600",
+    wait: true,
+  }),
+);
 
 app.route("/", router);
 
