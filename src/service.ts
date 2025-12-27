@@ -52,19 +52,17 @@ export class Service {
     game: HoyoverseGame,
     type: "info" | "notices",
     language: Languages = "en-us",
-    size: number = 15,
   ): Promise<Array<HoyolabNews>> {
-    return await this.repository.request(game, type, language, size);
+    return await this.repository.request(game, type, language);
   }
 
   public async rss(
     game: HoyoverseGame,
     type: "info" | "notices",
     language: Languages = "en-us",
-    size: number = 15,
   ): Promise<string> {
     try {
-      const news = await this.getNews(game, type, language, size);
+      const news = await this.getNews(game, type, language);
 
       const rss = new RssBuilder();
       return rss
@@ -126,5 +124,5 @@ export class Service {
     }
 
     return builder.build();
-  }
+  };
 }

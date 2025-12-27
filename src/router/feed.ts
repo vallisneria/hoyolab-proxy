@@ -6,7 +6,9 @@ import { z } from "@zod/zod";
 import { InvalidParameterError } from "../error/mod.ts";
 
 const router = new Hono();
-const service = new Service(new Repository());
+const kv = await Deno.openKv();
+const repo = new Repository(kv);
+const service = new Service(repo);
 
 const GAME: Record<string, HoyoverseGame> = {
   "honkai-impact-3rd": HoyoverseGame.Honkai3rd,
@@ -44,16 +46,13 @@ router.get("/:game/:type/:ext", async (c) => {
     const type = z.enum(["info", "notices"]).parse(c.req.param("type"));
     const ext = z.enum(["rss"]).parse(c.req.param("ext"));
     const lang: Languages = z.enum(ACCEPT_LANGUAGES).parse(c.get("language"));
-    const size: number = z.coerce.number().min(1).max(100).default(15).parse(
-      c.req.query("size"),
-    );
 
     if (GAME_REDIRECT[game]) {
       return c.redirect(`/${GAME_REDIRECT[game]}/${type}/${ext}`);
     }
 
     if (ext === "rss") {
-      const response = await service.rss(GAME[game], type, lang, size);
+      const response = await service.rss(GAME[game], type, lang);
 
       return c.body(response, {
         headers: {
