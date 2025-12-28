@@ -31,6 +31,17 @@ app.get(
   }),
 );
 
+// lang 파라미터가 없을 때 vary 헤더에 Accept-Language 추가
+app.get("/:game/:type/:ext", async (c, next) => {
+  const lang = c.req.query("lang");
+
+  if (!lang) {
+    c.header("Vary", "Accept-Language", { append: true });
+  }
+
+  await next();
+});
+
 app.route("/", router);
 
 app.onError((err, c) => {
