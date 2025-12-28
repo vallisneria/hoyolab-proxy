@@ -48,7 +48,14 @@ router.get("/:game/:type/:ext", async (c) => {
     const lang: Languages = z.enum(ACCEPT_LANGUAGES).parse(c.get("language"));
 
     if (GAME_REDIRECT[game]) {
-      return c.redirect(`/${GAME_REDIRECT[game]}/${type}/${ext}`);
+      let redirectUrl = `/${GAME_REDIRECT[game]}/${type}/${ext}`;
+      const langParam = c.req.query("lang");
+
+      if (langParam) {
+        redirectUrl += `?lang=${langParam}`;
+      }
+
+      return c.redirect(redirectUrl);
     }
 
     if (ext === "rss") {
