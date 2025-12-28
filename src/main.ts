@@ -22,6 +22,7 @@ app.use(languageDetector({
   convertDetectedLanguage: (lang) => lang.toLowerCase(),
   supportedLanguages: [...ACCEPT_LANGUAGES],
   fallbackLanguage: "en-us",
+  caches: false,
 }));
 
 app.get(
