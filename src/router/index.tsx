@@ -42,7 +42,12 @@ const Index = () => {
             </ul>
           </div>
 
-          <div>
+          <div class="flex flex-col gap-2">
+            <div class="text-sm text-neutral-500">
+              This is an unofficial fan-made project and is not affiliated with,
+              endorsed by, or connected to HoYoverse. All game content and
+              materials are trademarks and copyrights of HoYoverse.
+            </div>
             <div class="flex gap-4">
               <a
                 class="text-blue-600 hover:underline text-sm"
