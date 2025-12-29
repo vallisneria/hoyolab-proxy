@@ -71,6 +71,11 @@ const coverSchema = z.object({
 const videoSchema = z.object({
   url: z.string(),
   is_vertical: z.boolean(),
+  resolution: z.array(z.object({
+    width: z.number(),
+    height: z.number(),
+    duration: z.number(),
+  })).optional().nullable(),
 });
 
 const topicSchema = z.object({

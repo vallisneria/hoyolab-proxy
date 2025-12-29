@@ -2,6 +2,7 @@ import { Repository } from "./repository.ts";
 import { HoyolabNews, HoyoverseGame, Languages } from "./scheme/mod.ts";
 import i18n from "./i18n/mod.ts";
 import { Item, ItemBuilder, RssBuilder } from "@vallisneria/rss";
+import { estimateVideoSize } from "./util/video_size.ts";
 
 export class Service {
   private repository: Repository;
@@ -92,8 +93,16 @@ export class Service {
 
     if (item.video != undefined) {
       // 영상이 있을 경우
+      const res = item.video.resolution?.[0];
+
       const enclosureUrl = item.video.url;
-      const enclosureLength = 0;
+      const enclosureLength = res
+        ? estimateVideoSize(
+          res.width,
+          res.height,
+          res.duration,
+        )
+        : 31_457_280;
       const enclosureType = "video/mp4";
       const descriptionMedia = `<video controls src="${enclosureUrl}" />`;
 
@@ -124,5 +133,5 @@ export class Service {
     }
 
     return builder.build();
-  };
+  }
 }
