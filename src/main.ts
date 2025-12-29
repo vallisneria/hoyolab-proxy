@@ -29,7 +29,8 @@ app.get(
   "/:game/:type/:ext",
   cache({
     cacheName: "feed-cache",
-    cacheControl: "public, max-age=600, stale-while-revalidate=3600",
+    cacheControl:
+      "public, max-age=300, s-maxage=600, stale-while-revalidate=900, stale-if-error=3600",
     wait: true,
   }),
 );
