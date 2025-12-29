@@ -29,6 +29,11 @@ export interface HoyolabNews {
 }
 */
 
+const stringToInt = z.codec(z.string().regex(z.regexes.integer), z.int(), {
+  decode: (str) => Number.parseInt(str, 10),
+  encode: (num) => num.toString(),
+});
+
 const postSchema = z.object({
   game_id: z.enum(HoyoverseGame),
   post_id: z.string(),
@@ -72,9 +77,15 @@ const videoSchema = z.object({
   url: z.string(),
   is_vertical: z.boolean(),
   resolution: z.array(z.object({
-    width: z.number(),
-    height: z.number(),
-    duration: z.number(),
+    width: z.string()
+      .regex(z.regexes.integer)
+      .transform((str) => Number.parseInt(str, 10)),
+    height: z.string()
+      .regex(z.regexes.integer)
+      .transform((str) => Number.parseInt(str, 10)),
+    duration: z.string()
+      .regex(z.regexes.integer)
+      .transform((str) => Number.parseInt(str, 10)),
   })).optional().nullable(),
 });
 
