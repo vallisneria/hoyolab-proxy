@@ -1,7 +1,6 @@
 import { Hono } from "hono";
 import { languageDetector } from "hono/language";
 import { logger } from "hono/logger";
-import { cache } from "hono/cache";
 import { compress } from "hono/compress";
 import { ACCEPT_LANGUAGES } from "./scheme/mod.ts";
 import router from "./router/mod.ts";
@@ -25,14 +24,18 @@ app.use(languageDetector({
   caches: false,
 }));
 
+// 모든 피드 요청에 대해 캐시 설정
 app.get(
   "/:game/:type/:ext",
-  cache({
-    cacheName: "feed-cache",
-    cacheControl:
-      "public, max-age=300, s-maxage=600, stale-while-revalidate=900, stale-if-error=3600",
-    wait: true,
-  }),
+  async (c, next) => {
+    c.header(
+      "Cache-Control",
+      "max-age=300, s-maxage=600, stale-while-revalidate=900, stale-if-error=3600",
+      { append: true },
+    );
+
+    await next();
+  },
 );
 
 // lang 파라미터가 없을 때 vary 헤더에 Accept-Language 추가
