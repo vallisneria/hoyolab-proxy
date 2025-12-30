@@ -38,30 +38,7 @@ const postSchema = z.object({
   game_id: z.enum(HoyoverseGame),
   post_id: z.string(),
   subject: z.string(),
-  content: z.string()
-    .trim()
-    .transform((content) => {
-      const LIMIT = 1000;
-
-      if (content.length > LIMIT) {
-        const slicedContent = content.slice(0, 1000);
-
-        // 정규식 설명:
-        // [.!?]       : 마침표, 느낌표, 물음표 뒤에
-        // (?:\s|\n|$) : 공백(\s)이나 줄바꿈(\n)이 오거나, 아예 문자열이 끝($)나는 경우
-        const match = Array
-          .from(slicedContent.matchAll(/[.!?](?:\s|\n|$)/g))
-          .pop();
-
-        if (match && match.index !== undefined) {
-          return slicedContent.slice(0, match.index + 1);
-        } else {
-          return slicedContent.slice(0, LIMIT - 3) + "...";
-        }
-      }
-
-      return content;
-    }),
+  content: z.string().trim(),
   created_at: z.number(),
   lang: z.enum(ACCEPT_LANGUAGES),
 });
