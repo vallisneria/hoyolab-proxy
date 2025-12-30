@@ -72,6 +72,9 @@ export class Service {
         .description("")
         .language(language)
         .ttl(5)
+        .generator(
+          "Hoyolab Proxy (https://hoyolab-proxy.neria.link)",
+        )
         .item(news.map(this.rssItem))
         .buildRss();
     } catch (error) {
