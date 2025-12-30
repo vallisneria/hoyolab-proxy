@@ -6,8 +6,7 @@ import { z } from "@zod/zod";
 import { InvalidParameterError } from "../error/mod.ts";
 
 const router = new Hono();
-const kv = await Deno.openKv();
-const repo = new Repository(kv);
+const repo = new Repository();
 const service = new Service(repo);
 
 const GAME: Record<string, HoyoverseGame> = {
