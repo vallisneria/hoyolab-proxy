@@ -29,11 +29,6 @@ export interface HoyolabNews {
 }
 */
 
-const stringToInt = z.codec(z.string().regex(z.regexes.integer), z.int(), {
-  decode: (str) => Number.parseInt(str, 10),
-  encode: (num) => num.toString(),
-});
-
 const postSchema = z.object({
   game_id: z.enum(HoyoverseGame),
   post_id: z.string(),
