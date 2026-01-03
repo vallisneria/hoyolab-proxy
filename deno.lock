@@ -3,7 +3,7 @@
   "specifiers": {
     "jsr:@hono/hono@^4.10.8": "4.10.8",
     "jsr:@libs/xml@^7.0.3": "7.0.3",
-    "jsr:@vallisneria/rss@~0.1.1": "0.1.1",
+    "jsr:@vallisneria/rss@~0.1.2": "0.1.2",
     "jsr:@zod/zod@^4.2.1": "4.2.1",
     "npm:@types/node@*": "24.2.0"
   },
@@ -14,8 +14,8 @@
     "@libs/xml@7.0.3": {
       "integrity": "4caad75dfec0a4dd4ad5dc87dc559d9aa25ac53f17373923a9cd006f6c8d42e6"
     },
-    "@vallisneria/rss@0.1.1": {
-      "integrity": "9dc49850280ec85679f959b6ffc4330cbddfbaf02464c6d93c5e0444bf2b0a27",
+    "@vallisneria/rss@0.1.2": {
+      "integrity": "95764fbca66f2843e0c9d1a6dabf59a83e1ae0e7e0c2424fdc94599efeb09331",
       "dependencies": [
         "jsr:@libs/xml"
       ]
@@ -38,7 +38,7 @@
   "workspace": {
     "dependencies": [
       "jsr:@hono/hono@^4.10.8",
-      "jsr:@vallisneria/rss@~0.1.1",
+      "jsr:@vallisneria/rss@~0.1.2",
       "jsr:@zod/zod@^4.2.1"
     ]
   }
