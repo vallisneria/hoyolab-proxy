@@ -75,7 +75,7 @@ export class Service {
         .generator(
           "Hoyolab Proxy (https://hoyolab-proxy.neria.link)",
         )
-        .item(news.map(this.rssItem))
+        .item(news.map((item) => this.rssItem(item, game, type, language)))
         .buildRss();
     } catch (error) {
       console.error(error);
@@ -83,13 +83,28 @@ export class Service {
     }
   }
 
-  private rssItem(item: HoyolabNews): Item {
+  private rssItem(
+    item: HoyolabNews,
+    game: HoyoverseGame,
+    type: "info" | "notices",
+    language: Languages,
+  ): Item {
     const builder = new ItemBuilder()
       .title(item.post.subject)
       .link(new URL(`https://www.hoyolab.com/article/${item.post.post_id}`))
       .pubDateFromEpochMilliseconds(item.post.created_at * 1000)
       .guidNonPermalink(item.post.post_id)
       .author(item.user.nickname)
+      .category(
+        [
+          { name: i18n.game[game][language], domain: "game-title" },
+          { name: i18n[type][language], domain: "notice-type" },
+          ...item.topics.map((topic) => ({
+            name: topic.name,
+            domain: "https://www.hoyolab.com/topic",
+          })),
+        ],
+      )
       .comments(
         new URL(`https://www.hoyolab.com/article/${item.post.post_id}?reply=1`),
       );
