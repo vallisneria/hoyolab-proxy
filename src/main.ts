@@ -14,7 +14,7 @@ import {
 const app = new Hono();
 
 app.use(logger());
-app.use(compress({ encoding: "gzip" }));
+app.use(compress());
 
 app.use(languageDetector({
   order: ["querystring", "header"],
