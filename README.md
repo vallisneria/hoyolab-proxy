@@ -28,29 +28,31 @@ JSX runtime. Workers handles compression; no Node compatibility or Temporal
 flags are needed. HoYoLab fetching and response validation live under
 `src/adapters/hoyolab/` so future sources can have their own adapters.
 
-## Production migration
+## Deployment
 
-1. Run `npx wrangler login` and `npx wrangler whoami` to authenticate and
-   verify the intended Cloudflare account, then deploy with `npm run deploy`. First validate the workers.dev URL: the home page,
-   `/genshin-impact/info/rss?lang=ko-kr`, and `/hsr/notices/rss?lang=en-us`.
-2. Keep **hoyolab-proxy.neria.link** and all existing paths and query parameters.
-   No subscriber URL change is planned. Record the old DNS settings for rollback.
-3. Once validation succeeds, ensure `neria.link` is an active Cloudflare zone,
-   resolve any conflicting legacy DNS record, uncomment the custom-domain
-   `routes` entry in `wrangler.toml`, and deploy again. Check HTTPS, RSS content,
-   redirects, language negotiation, and cache headers on the original domain.
-   See [Cloudflare Custom Domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/).
-4. Monitor production requests and keep the Deno Deploy app available for
-   rollback until the cutover is stable. Restore the previous DNS/domain
-   configuration if needed.
-5. Check whether any subscribers use the old `*.deno.dev` hostname before
-   retiring it. Such URLs require a redirect service at that hostname or a
-   subscriber migration; the Workers custom domain cannot redirect them itself.
-6. Only after migration is verified, remove the legacy Deno Deploy domain
-   binding and app in the Deno dashboard. Removing Deno configuration from
-   this repository does not delete the deployed app.
+Production runs on Cloudflare Workers at **hoyolab-proxy.neria.link**, attached
+as a [Custom Domain](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/)
+in `wrangler.toml`. The workers.dev URL is disabled (`workers_dev = false`).
 
-### RSS dependency
+1. Run `npx wrangler whoami` to confirm the intended Cloudflare account.
+2. Deploy from an up-to-date `main` with `npm run deploy`. Deploying from
+   another branch or a dirty working tree publishes that code to production.
+3. Check the home page, `/genshin-impact/info/rss?lang=ko-kr`, and
+   `/hsr/notices/rss?lang=en-us` on the production domain.
+4. To roll back, run `npx wrangler deployments list` and
+   `npx wrangler rollback <version-id>`.
+
+Keep all existing paths and query parameters; subscribers use them directly.
+
+### Deno Deploy retirement
+
+The domain moved from Deno Deploy to Workers. Before deleting the Deno Deploy
+app, check whether any subscribers still use its `*.deno.dev` hostname. Such
+URLs need a redirect at that hostname or a subscriber migration; the Workers
+custom domain cannot redirect them. Removing Deno configuration from this
+repository does not delete the deployed app.
+
+## RSS dependency
 
 `@vallisneria/rss` 0.2.0 is installed from JSR through its npm compatibility
 registry. Commit `.npmrc` and `package-lock.json` along with `package.json`;

@@ -34,6 +34,8 @@ GUIDs stable during migration. New data-source adapters belong under
 
 ## Deployment
 
-`wrangler.toml` initially deploys to workers.dev. See README.md for custom
-domain cutover and Deno Deploy retirement. Local verification is not evidence
-that production DNS has moved or that the legacy app has been deleted.
+`wrangler.toml` deploys to the custom domain `hoyolab-proxy.neria.link`
+(production); workers.dev is disabled. `npm run deploy` publishes the current
+working tree straight to production, so never run it from a feature branch or
+without being asked. See README.md for deployment, rollback, and Deno Deploy
+retirement. Local verification is not evidence of production state.
