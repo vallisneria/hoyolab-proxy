@@ -4,7 +4,8 @@
 
 This is a Cloudflare Workers application using Hono, Zod, and
 `@vallisneria/rss` 0.2.0 (Date-based, with no Temporal dependency).
-Use Node.js 24 via `mise install`, then `npm ci`.
+Use `nix develop` for Node.js 24 from the pinned `flake.lock`, then `npm ci`.
+With direnv and nix-direnv installed, `direnv allow` loads `.envrc` automatically.
 
 - `npm run dev`: local Wrangler/workerd server.
 - `npm run check`: strict TypeScript check.

@@ -9,14 +9,19 @@ This is an unofficial fan-made project and is not affiliated with, endorsed by, 
 
 ## Development
 
-Install Node.js 24 (`mise install`) and run:
+Install Nix with flakes enabled, then enter the pinned Node.js 24 environment:
 
 ```sh
+nix develop
 npm ci
 npm run check
 npm run build
 npm run dev
 ```
+
+If you use direnv with nix-direnv, run `direnv allow` to load the same shell
+automatically through `.envrc`. `flake.lock` pins nixpkgs; npm dependencies
+remain pinned by `package-lock.json`.
 
 Wrangler serves the app at http://localhost:8787. JSX uses Hono's automatic
 JSX runtime. Workers handles compression; no Node compatibility or Temporal
