@@ -1,0 +1,64 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`RSS feed > titles the genshin-impact feed in every language 1`] = `
+{
+  "en-us": "<![CDATA[Genshin Impact Notices]]>",
+  "ja-jp": "<![CDATA[原神 お知らせ]]>",
+  "ko-kr": "<![CDATA[원신 공지사항]]>",
+  "zh-cn": "<![CDATA[原神 公告]]>",
+}
+`;
+
+exports[`RSS feed > titles the honkai-impact-3rd feed in every language 1`] = `
+{
+  "en-us": "<![CDATA[Honkai Impact 3rd Notices]]>",
+  "ja-jp": "<![CDATA[崩壊3rd お知らせ]]>",
+  "ko-kr": "<![CDATA[붕괴3rd 공지사항]]>",
+  "zh-cn": "<![CDATA[Honkai Impact 3rd 公告]]>",
+}
+`;
+
+exports[`RSS feed > titles the honkai-nexus-anima feed in every language 1`] = `
+{
+  "en-us": "<![CDATA[Honkai: Nexus Anima Notices]]>",
+  "ja-jp": "<![CDATA[崩壊: ネクサスアニマ お知らせ]]>",
+  "ko-kr": "<![CDATA[붕괴: 넥서스 아니마 공지사항]]>",
+  "zh-cn": "<![CDATA[崩坏: 因缘精灵 公告]]>",
+}
+`;
+
+exports[`RSS feed > titles the honkai-star-rail feed in every language 1`] = `
+{
+  "en-us": "<![CDATA[Honkai: Star Rail Notices]]>",
+  "ja-jp": "<![CDATA[崩壊: スターレイル お知らせ]]>",
+  "ko-kr": "<![CDATA[붕괴: 스타레일 공지사항]]>",
+  "zh-cn": "<![CDATA[崩坏: 星穹铁道 公告]]>",
+}
+`;
+
+exports[`RSS feed > titles the petit-planet feed in every language 1`] = `
+{
+  "en-us": "<![CDATA[Petit Planet Notices]]>",
+  "ja-jp": "<![CDATA[プチプラネット お知らせ]]>",
+  "ko-kr": "<![CDATA[Petit Planet 공지사항]]>",
+  "zh-cn": "<![CDATA[Petit Planet 公告]]>",
+}
+`;
+
+exports[`RSS feed > titles the tears-of-themis feed in every language 1`] = `
+{
+  "en-us": "<![CDATA[Tears of Themis Notices]]>",
+  "ja-jp": "<![CDATA[未定事件簿 お知らせ]]>",
+  "ko-kr": "<![CDATA[미해결사건부 공지사항]]>",
+  "zh-cn": "<![CDATA[未定事件簿 公告]]>",
+}
+`;
+
+exports[`RSS feed > titles the zenless-zone-zero feed in every language 1`] = `
+{
+  "en-us": "<![CDATA[Zenless Zone Zero Notices]]>",
+  "ja-jp": "<![CDATA[ゼンレスゾーンゼロ お知らせ]]>",
+  "ko-kr": "<![CDATA[젠레스 존 제로 공지사항]]>",
+  "zh-cn": "<![CDATA[绝区零 公告]]>",
+}
+`;
