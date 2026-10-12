@@ -9,11 +9,16 @@ With direnv and nix-direnv installed, `direnv allow` loads `.envrc` automaticall
 
 - `npm run dev`: local Wrangler/workerd server.
 - `npm run check`: strict TypeScript check.
+- `npm test`: Vitest suite under `test/`.
 - `npm run build`: bundle for Workers without deploying.
 - `npm run deploy`: deploy to Cloudflare (requires account access).
 
-There is no automated test suite. Review changes independently and check
-routing, language negotiation, RSS output, and error behavior locally.
+`test/app.test.ts` replaces upstream `fetch` with synthetic fixtures and pins
+the whole app's responses: landing page and RSS bodies as file snapshots under
+`test/__snapshots__/`, plus upstream parameters, language negotiation,
+redirects, and error responses. An unexpected snapshot diff is a behavior
+change; update snapshots (`npx vitest run -u`) only when the change is
+intended. Tests run in Node, so still check workerd with `npm run dev`.
 
 ## Structure and request flow
 
@@ -21,16 +26,21 @@ routing, language negotiation, RSS output, and error behavior locally.
   Workers handles response compression.
 - `src/router/`: landing page and `/:game/:type/rss`, including short-name
   redirects and `?lang=` / Accept-Language support.
-- `src/service.ts`: RSS metadata and item rendering.
-- `src/adapters/hoyolab/repository.ts`: HoYoLab HTTP integration.
-- `src/adapters/hoyolab/news.ts`: HoYoLab response validation and types.
-- `src/scheme/`: shared language/game definitions and re-exports.
+- `src/games.ts`: game registry (slug, aliases, names, data source). The
+  router and landing page read only this list.
+- `src/feed/`: source-neutral `Game` interface and `FeedItem` model,
+  `buildFeed` (title and common categories), and `renderRss`.
+- `src/adapters/hoyolab/`: HoYoLab HTTP integration (`repository.ts`),
+  response validation (`news.ts`), circle IDs (`game.ts`), and the
+  `hoyolabGame` factory that maps posts to `FeedItem` (`source.ts`).
+- `src/scheme/`: shared language definitions.
 - `src/i18n/`, `src/error/`, `src/util/`: translations, errors, media helpers.
 
-Requests pass through the router and service to the HoYoLab adapter, then
-return RSS XML. Keep feed paths, aliases, language parameters, and article
-GUIDs stable during migration. New data-source adapters belong under
-`src/adapters/`; this migration does not change the feed's business behavior.
+Requests go router → registry `Game` → adapter → `buildFeed` → `renderRss`.
+Adapters return `FeedItem`s and know nothing about RSS; the renderer knows
+nothing about upstream formats. A new data source is a new adapter under
+`src/adapters/` that implements `Game`, plus registry entries. Keep feed
+paths, aliases, language parameters, and article GUIDs stable.
 
 ## Deployment
 

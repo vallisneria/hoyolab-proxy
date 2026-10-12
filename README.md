@@ -15,6 +15,7 @@ Install Nix with flakes enabled, then enter the pinned Node.js 24 environment:
 nix develop
 npm ci
 npm run check
+npm test
 npm run build
 npm run dev
 ```
@@ -25,8 +26,9 @@ remain pinned by `package-lock.json`.
 
 Wrangler serves the app at http://localhost:8787. JSX uses Hono's automatic
 JSX runtime. Workers handles compression; no Node compatibility or Temporal
-flags are needed. HoYoLab fetching and response validation live under
-`src/adapters/hoyolab/` so future sources can have their own adapters.
+flags are needed. Games are registered in `src/games.ts`; each data source
+lives under `src/adapters/` and returns source-neutral feed items that
+`src/feed/` renders as RSS.
 
 ## Deployment
 

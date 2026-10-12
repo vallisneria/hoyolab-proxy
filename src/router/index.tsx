@@ -1,4 +1,6 @@
 import { Hono } from "hono";
+import { GAMES } from "../games.ts";
+import type { FeedType, Game } from "../feed/game.ts";
 
 const router = new Hono();
 
@@ -32,13 +34,7 @@ const Index = () => {
               Available Feeds
             </h2>
             <ul class="flex flex-col gap-3">
-              {FeedList("Honkai Impact 3rd", "honkai-impact-3rd")}
-              {FeedList("Genshin Impact", "genshin-impact")}
-              {FeedList("Honkai: Star Rail", "honkai-star-rail")}
-              {FeedList("Zenless Zone Zero", "zenless-zone-zero")}
-              {FeedList("Tears of Themis", "tears-of-themis")}
-              {FeedList("Honkai: Nexus Anima", "honkai-nexus-anima")}
-              {FeedList("Petit Planet", "petit-planet")}
+              {GAMES.map(FeedList)}
             </ul>
           </div>
 
@@ -70,28 +66,25 @@ const Index = () => {
   );
 };
 
-const FeedList = (
-  name: string,
-  shortName: string,
-) => (
+const FEED_TYPE_LABEL: Record<FeedType, string> = {
+  info: "Info",
+  notices: "Notices",
+};
+
+const FeedList = (game: Game) => (
   <li class="border rounded p-4 flex items-center justify-between">
     <span class="font-medium text-gray-900">
-      {name}
+      {game.name["en-us"]}
     </span>
     <div class="flex gap-4">
-      <a
-        href={`/${shortName}/info/rss`}
-        class="text-blue-600 hover:underline text-sm"
-      >
-        Info
-      </a>
-
-      <a
-        href={`/${shortName}/notices/rss`}
-        class="text-blue-600 hover:underline text-sm"
-      >
-        Notices
-      </a>
+      {game.types.map((type) => (
+        <a
+          href={`/${game.slug}/${type}/rss`}
+          class="text-blue-600 hover:underline text-sm"
+        >
+          {FEED_TYPE_LABEL[type]}
+        </a>
+      ))}
     </div>
   </li>
 );

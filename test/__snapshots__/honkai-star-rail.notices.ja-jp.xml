@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title><![CDATA[崩壊: スターレイル お知らせ]]></title>
+    <link>https://www.hoyolab.com/circles/6/39/official?page_sort=notice</link>
+    <description><![CDATA[]]></description>
+    <item>
+      <title><![CDATA[Version 7.1 Update Notice & Compensation]]></title>
+      <link>https://www.hoyolab.com/article/46900541</link>
+      <description>
+        <![CDATA[<img src="https://upload-os-bbs.hoyolab.com/upload/2026/10/01/cover.png" /><p>Dear Traveler, maintenance <starts> soon & ends later.</p>]]>
+      </description>
+      <guid isPermaLink="false">46900541</guid>
+      <pubDate>Wed, 30 Sep 2026 07:15:04 GMT</pubDate>
+      <author>Official Account</author>
+      <category domain="game-title">崩壊: スターレイル</category>
+      <category domain="notice-type">お知らせ</category>
+      <category domain="https://www.hoyolab.com/topic">update</category>
+      <category domain="https://www.hoyolab.com/topic">maintenance</category>
+      <comments>https://www.hoyolab.com/article/46900541?reply=1</comments>
+      <enclosure url="https://upload-os-bbs.hoyolab.com/upload/2026/10/01/cover.png" length="731331" type="image/jpeg"/>
+    </item>
+    <item>
+      <title><![CDATA[Character Trailer]]></title>
+      <link>https://www.hoyolab.com/article/47043223</link>
+      <description>
+        <![CDATA[<video controls src="https://vod-static.hoyolab.com/4/2026-09-29/transcoded/trailer_720p.mp4" /><p>Watch the new trailer.</p>]]>
+      </description>
+      <guid isPermaLink="false">47043223</guid>
+      <pubDate>Sun, 11 Oct 2026 03:00:03 GMT</pubDate>
+      <author>Official Account</author>
+      <category domain="game-title">崩壊: スターレイル</category>
+      <category domain="notice-type">お知らせ</category>
+      <comments>https://www.hoyolab.com/article/47043223?reply=1</comments>
+      <enclosure url="https://vod-static.hoyolab.com/4/2026-09-29/transcoded/trailer_720p.mp4" length="56656800" type="video/mp4"/>
+    </item>
+    <item>
+      <title><![CDATA[Short Clip]]></title>
+      <link>https://www.hoyolab.com/article/47055658</link>
+      <description>
+        <![CDATA[<video controls src="https://vod-static.hoyolab.com/4/2026-07-08/transcoded/clip_720p.mp4" /><p>A short clip.</p>]]>
+      </description>
+      <guid isPermaLink="false">47055658</guid>
+      <pubDate>Mon, 12 Oct 2026 04:00:06 GMT</pubDate>
+      <author>Official Account</author>
+      <category domain="game-title">崩壊: スターレイル</category>
+      <category domain="notice-type">お知らせ</category>
+      <comments>https://www.hoyolab.com/article/47055658?reply=1</comments>
+      <enclosure url="https://vod-static.hoyolab.com/4/2026-07-08/transcoded/clip_720p.mp4" length="31457280" type="video/mp4"/>
+    </item>
+    <item>
+      <title><![CDATA[Text Only Notice]]></title>
+      <link>https://www.hoyolab.com/article/47060001</link>
+      <description><![CDATA[<p>Plain text only.</p>]]></description>
+      <guid isPermaLink="false">47060001</guid>
+      <pubDate>Mon, 12 Oct 2026 10:13:20 GMT</pubDate>
+      <author>Official Account</author>
+      <category domain="game-title">崩壊: スターレイル</category>
+      <category domain="notice-type">お知らせ</category>
+      <category domain="https://www.hoyolab.com/topic">notice</category>
+      <comments>https://www.hoyolab.com/article/47060001?reply=1</comments>
+    </item>
+    <language>ja-jp</language>
+    <generator>Hoyolab Proxy (https://hoyolab-proxy.neria.link)</generator>
+    <ttl>5</ttl>
+  </channel>
+</rss>
