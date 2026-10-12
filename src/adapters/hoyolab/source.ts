@@ -1,8 +1,29 @@
+import type { FeedType, Game } from "../../feed/game.ts";
 import type { FeedItem, FeedMedia } from "../../feed/model.ts";
-import { HoyoverseGame } from "../../scheme/mod.ts";
+import type { Languages } from "../../scheme/mod.ts";
+import { HoyoverseGame } from "./game.ts";
 import type { HoyolabNews } from "./news.ts";
+import { Repository } from "./repository.ts";
 
-const CIRCLE_PAGE: Record<HoyoverseGame, Record<"info" | "notices", string>> = {
+const repository = new Repository();
+
+/** HoYoLab 공식 서클에서 소식과 공지를 가져오는 게임을 만듭니다. */
+export function hoyolabGame(
+  game: HoyoverseGame,
+  info: Pick<Game, "slug" | "aliases" | "name">,
+): Game {
+  return {
+    ...info,
+    types: ["info", "notices"],
+    homepage: (type: FeedType) => circlePage(game, type),
+    fetchItems: async (type: FeedType, language: Languages) => {
+      const news = await repository.request(game, type, language);
+      return news.map(toFeedItem);
+    },
+  };
+}
+
+const CIRCLE_PAGE: Record<HoyoverseGame, Record<FeedType, string>> = {
   [HoyoverseGame.Honkai3rd]: {
     info: "https://www.hoyolab.com/circles/1/31/official?page_sort=news",
     notices: "https://www.hoyolab.com/circles/1/31/official?page_sort=notices",
@@ -36,15 +57,12 @@ const CIRCLE_PAGE: Record<HoyoverseGame, Record<"info" | "notices", string>> = {
 };
 
 /** 피드의 원문 페이지인 HoYoLab 공식 서클 주소를 반환합니다. */
-export function circlePage(
-  game: HoyoverseGame,
-  type: "info" | "notices",
-): URL {
+function circlePage(game: HoyoverseGame, type: FeedType): URL {
   return new URL(CIRCLE_PAGE[game][type]);
 }
 
 /** HoYoLab 글을 피드 항목으로 변환합니다. 카테고리에는 토픽만 담습니다. */
-export function toFeedItem(news: HoyolabNews): FeedItem {
+function toFeedItem(news: HoyolabNews): FeedItem {
   const postUrl = `https://www.hoyolab.com/article/${news.post.post_id}`;
 
   return {

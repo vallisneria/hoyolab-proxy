@@ -1,4 +1,4 @@
-import { HoyoverseGame } from "../../scheme/hoyoverse_game.ts";
+import { HoyoverseGame } from "./game.ts";
 import { z } from "zod";
 import { ACCEPT_LANGUAGES } from "../../scheme/accept_language.ts";
 
