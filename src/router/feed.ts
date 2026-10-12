@@ -1,8 +1,8 @@
 import { Hono } from "hono";
 import { Service } from "../service.ts";
 import { ACCEPT_LANGUAGES, HoyoverseGame, Languages } from "../scheme/mod.ts";
-import { Repository } from "../repository.ts";
-import { z } from "@zod/zod";
+import { Repository } from "../adapters/hoyolab/repository.ts";
+import { z } from "zod";
 import { InvalidParameterError } from "../error/mod.ts";
 
 const router = new Hono();

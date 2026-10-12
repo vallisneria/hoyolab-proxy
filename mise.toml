@@ -1,2 +1,2 @@
 [tools]
-deno = "2.5"
+node = "24"

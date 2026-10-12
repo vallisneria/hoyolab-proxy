@@ -1,6 +1,6 @@
-import { HoyoverseGame } from "./hoyoverse_game.ts";
-import { z } from "@zod/zod";
-import { ACCEPT_LANGUAGES } from "./accept_language.ts";
+import { HoyoverseGame } from "../../scheme/hoyoverse_game.ts";
+import { z } from "zod";
+import { ACCEPT_LANGUAGES } from "../../scheme/accept_language.ts";
 
 /*
 export interface HoyolabNews {

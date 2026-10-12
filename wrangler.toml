@@ -1,0 +1,7 @@
+name = "hoyolab-proxy"
+main = "src/main.ts"
+compatibility_date = "2026-10-01"
+workers_dev = true
+
+# Attach the existing domain only after validating the workers.dev deployment.
+# routes = [{ pattern = "hoyolab-proxy.neria.link", custom_domain = true }]

@@ -1,7 +1,7 @@
-import { APIRequestError, APIResponseValidateError } from "./error/mod.ts";
-import type { HoyolabNews, HoyoverseGame, Languages } from "./scheme/mod.ts";
-import { newsSchema } from "./scheme/mod.ts";
-import { z } from "@zod/zod";
+import { APIRequestError, APIResponseValidateError } from "../../error/mod.ts";
+import type { HoyolabNews, HoyoverseGame, Languages } from "../../scheme/mod.ts";
+import { newsSchema } from "../../scheme/mod.ts";
+import { z } from "zod";
 
 export class Repository {
   private readonly HOYOLAB_API_URL =

@@ -1,10 +1,9 @@
 import { Hono } from "hono";
 import { languageDetector } from "hono/language";
 import { logger } from "hono/logger";
-import { compress } from "hono/compress";
 import { ACCEPT_LANGUAGES } from "./scheme/mod.ts";
 import router from "./router/mod.ts";
-import { z } from "@zod/zod";
+import { z } from "zod";
 import {
   APIRequestError,
   APIResponseValidateError,
@@ -14,7 +13,6 @@ import {
 const app = new Hono();
 
 app.use(logger());
-app.use(compress());
 
 app.use(languageDetector({
   order: ["querystring", "header"],
@@ -73,4 +71,4 @@ app.onError((err, c) => {
   return c.text("Internal Server Error", 500);
 });
 
-Deno.serve(app.fetch);
+export default app;

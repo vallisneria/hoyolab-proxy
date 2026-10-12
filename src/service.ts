@@ -1,4 +1,4 @@
-import { Repository } from "./repository.ts";
+import { Repository } from "./adapters/hoyolab/repository.ts";
 import { HoyolabNews, HoyoverseGame, Languages } from "./scheme/mod.ts";
 import i18n from "./i18n/mod.ts";
 import { Item, ItemBuilder, RssBuilder } from "@vallisneria/rss";
@@ -91,6 +91,7 @@ export class Service {
   ): Item {
     const builder = new ItemBuilder()
       .title(item.post.subject)
+      .description(`<p>${item.post.content}</p>`)
       .link(new URL(`https://www.hoyolab.com/article/${item.post.post_id}`))
       .pubDateFromEpochMilliseconds(item.post.created_at * 1000)
       .guidNonPermalink(item.post.post_id)
@@ -145,9 +146,6 @@ export class Service {
           enclosureLength,
           enclosureType,
         );
-    } else {
-      // 영상이나 이미지 둘 다 없는 경우
-      builder.description(`<p>${item.post.content}</p>`);
     }
 
     return builder.build();

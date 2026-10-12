@@ -1,62 +1,38 @@
 # Agent Memo: hoyolab-proxy
 
-This document provides a summary of the `hoyolab-proxy` codebase for future reference by the agent.
+## Runtime and development
 
-## Project Overview
+This is a Cloudflare Workers application using Hono, Zod, and
+`@vallisneria/rss` 0.2.0 (Date-based, with no Temporal dependency).
+Use Node.js 24 via `mise install`, then `npm ci`.
 
-This project is a Deno-based web application that generates RSS feeds for news and notices from the HoYoLab website for various Hoyoverse games (like Genshin Impact, Honkai: Star Rail, etc.). It fetches data from the official HoYoLab API and formats it into a standard RSS XML feed. The name "proxy" is a thematic reference to the game *Zenless Zone Zero*, not a technical description of its function.
+- `npm run dev`: local Wrangler/workerd server.
+- `npm run check`: strict TypeScript check.
+- `npm run build`: bundle for Workers without deploying.
+- `npm run deploy`: deploy to Cloudflare (requires account access).
 
-## Technology Stack
+There is no automated test suite. Review changes independently and check
+routing, language negotiation, RSS output, and error behavior locally.
 
-- **Runtime**: [Deno](https://deno.land/)
-- **Web Framework**: [Hono](https://hono.dev/)
-- **Data Validation**: [Zod](https://zod.dev/)
-- **RSS Generation**: `@vallisneria/rss`
-- **UI**: Hono's built-in JSX for the landing page.
+## Structure and request flow
 
-## Directory Structure & File Summary
+- `src/main.ts`: Hono middleware, errors, and default Worker export.
+  Workers handles response compression.
+- `src/router/`: landing page and `/:game/:type/rss`, including short-name
+  redirects and `?lang=` / Accept-Language support.
+- `src/service.ts`: RSS metadata and item rendering.
+- `src/adapters/hoyolab/repository.ts`: HoYoLab HTTP integration.
+- `src/adapters/hoyolab/news.ts`: HoYoLab response validation and types.
+- `src/scheme/`: shared language/game definitions and re-exports.
+- `src/i18n/`, `src/error/`, `src/util/`: translations, errors, media helpers.
 
-- **`deno.jsonc`**: The project's configuration file. Defines dependencies (imports), unstable Deno features, compiler options (for JSX), and task runner scripts (`start`, `dev`).
-- **`src/main.ts`**: The main entry point of the application.
-  - Initializes the Hono app.
-  - Sets up middleware: `logger` for logging requests and `languageDetector` for i18n.
-  - Defines global error handling for custom errors and Zod validation errors.
-  - Routes all traffic to `src/router/mod.ts`.
-  - Starts the server using `Deno.serve`.
-- **`src/router/`**: Handles request routing.
-  - **`mod.ts`**: Main router that combines `index.tsx` and `feed.ts`.
-  - **`index.tsx`**: Serves the HTML landing page using Hono's JSX. This page lists the available games and provides links to their respective RSS feeds.
-  - **`feed.ts`**: Defines the core RSS feed endpoint: `/:game/:type/:ext`.
-    - It validates URL parameters (`game`, `type`) and language settings.
-    - It handles short-name redirects (e.g., `hsr` to `honkai-star-rail`).
-    - It calls the `Service` layer to generate the RSS feed and returns it with the `application/rss+xml` content type.
-- **`src/service.ts`**: Contains the application's business logic.
-  - The `Service` class orchestrates fetching data and building the RSS feed.
-  - `rss()`: Fetches news from the `Repository`, uses `RssBuilder` to create the XML structure, and uses the `i18n` module for translated titles.
-  - `rssItem()`: Maps a single news article from the API response to an RSS `<item>`, handling different media types (images, videos).
-- **`src/repository.ts`**: Responsible for data fetching.
-  - The `Repository` class communicates with the external HoYoLab API.
-  - `request()`:
-    1. It sends a `fetch` request to the HoYoLab API.
-    2. It validates the API's JSON response against a Zod schema (`newsSchema`).
-    3. If validation succeeds, it returns the result.
-    4. Throws custom errors (`APIRequestError`, `APIResponseValidateError`) on failure.
-- **`src/scheme/`**: Defines data structures and validation schemas.
-  - **`hoyolab_news.ts`**: Contains the Zod schema (`newsSchema`) for validating the structure of news articles from the HoYoLab API.
-  - **`hoyoverse_game.ts`**: Defines the `HoyoverseGame` enum, which maps game names to their specific HoYoLab API game IDs (`gids`).
-  - **`accept_language.ts`**: Defines a list of supported language codes.
-- **`src/error/`**: Defines custom error classes (`APIRequestError`, `APIResponseValidateError`, `InvalidParameterError`) used for structured error handling.
-- **`src/i18n/`**: Provides internationalization strings (translations) for game titles and categories (`info`, `notices`) used in the RSS feed's title.
+Requests pass through the router and service to the HoYoLab adapter, then
+return RSS XML. Keep feed paths, aliases, language parameters, and article
+GUIDs stable during migration. New data-source adapters belong under
+`src/adapters/`; this migration does not change the feed's business behavior.
 
-## Execution Flow (RSS Request)
+## Deployment
 
-1.  A GET request is made to `/:game/:type/rss` (e.g., `/genshin-impact/info/rss`).
-2.  **`src/main.ts`** receives the request and passes it to the main router (`src/router/mod.ts`).
-3.  **`src/router/feed.ts`** matches the route. It validates the `:game` and `:type` parameters and gets the `language` from the context.
-4.  It calls `service.rss(game, type, language)`.
-5.  **`src/service.ts`** calls `repository.request(game, type, language)`.
-6.  **`src/repository.ts`** fetches data from the HoYoLab API, validates it with Zod, and then returns it to the `Service`.
-7.  The **`Service`** receives the list of news articles. It uses `RssBuilder` to create an XML string, setting metadata like title (from `i18n`) and link.
-8.  The **`Service`** returns the generated XML string to the router.
-9.  **`src/router/feed.ts`** sends the XML string back to the client as the response body.
-10. If any step fails, a specific error is thrown and caught by the global error handler in **`src/main.ts`**, which returns an appropriate HTTP error response.
+`wrangler.toml` initially deploys to workers.dev. See README.md for custom
+domain cutover and Deno Deploy retirement. Local verification is not evidence
+that production DNS has moved or that the legacy app has been deleted.
